@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css">
+    <title>TaskFlow - Modern To-Do List</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <div class="container">
+        <header class="header">
+          <h1 class="app-title">TaskFlow</h1>
+          <p class="app-subtitle">Stay organized, stay productive</p>
+        </header>
+
+        <main class="main">
+          <div class="task-input-section">
+            <div class="input-container">
+              <input 
+                type="text" 
+                id="taskInput" 
+                class="task-input" 
+                placeholder="What needs to be done?"
+                maxlength="200"
+              />
+              <button id="addButton" class="add-button" type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Add Task
+              </button>
+            </div>
+          </div>
+
+          <div class="tasks-section">
+            <div class="filter-controls">
+              <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+              </div>
+              <div class="task-counter">
+                <span id="taskCounter">0 tasks remaining</span>
+              </div>
+            </div>
+
+            <div class="tasks-container">
+              <ul id="taskList" class="task-list"></ul>
+              <div id="emptyState" class="empty-state">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                  <path d="M9 11l3 3L22 4"></path>
+                  <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
+                </svg>
+                <h3>No tasks yet</h3>
+                <p>Add a task above to get started</p>
+              </div>
+            </div>
+
+            <div class="actions-section">
+              <button id="clearCompleted" class="clear-button">
+                Clear Completed
+              </button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
